@@ -4,7 +4,8 @@ UniStow is a mobile-friendly campus locker prototype. Users register, reserve a 
 pay through Stripe in test mode and open it from their account. A Raspberry Pi 400
 controls the servo latch and reports the magnetic door sensor.
 
-[Website](https://unistow.app) · [Source repository](https://github.com/nikitsya/UniStow)
+[Website](https://unistow.app) · [Screencast](https://www.youtube.com/watch?v=mbS0nuFlXmQ) ·
+[Source repository](https://github.com/nikitsya/UniStow)
 
 ## How it works
 
