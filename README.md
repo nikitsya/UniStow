@@ -206,4 +206,3 @@ To include database tests, start PostgreSQL and prefix the command with
 | [Hardware](hardware/README.md)                                                                                            | Fritzing diagram, wiring and Pi services                |
 | [Testing record](docs/usability-testing.md)                                                                               | Dated observations, screenshots and verification limits |
 | [AI assistance log](docs/AI_Chat_Log.md)                                                                                  | Recorded use of AI during development                   |
-| [CA cover sheet](docs/submission/ca-cover-sheet.pdf) and [AI usage cover sheet](docs/submission/ai-usage-cover-sheet.pdf) | Completed submission documents                          |
