@@ -49,9 +49,16 @@ The [future UniStow prototype](docs/images/prototype/future-prototype/unistow-fu
 is an AI-generated concept based on the physical prototype, not an installed
 locker bank. Its QR patterns are illustrative.
 
-| Before · Campus canteen                                                                   | After · Proposed locker placement (AI visualisation)                                                                                              |
-|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![Canteen wall before editing](docs/images/prototype/future-prototype/canteen-before.png) | ![UniStow lockers beside the wooden partition, to the left of the painting](docs/images/prototype/future-prototype/unistow-canteen-placement.png) |
+<table>
+  <tr>
+    <th width="50%">Before · Campus canteen</th>
+    <th width="50%">After · Proposed locker placement (AI visualisation)</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/prototype/future-prototype/canteen-before.png" alt="Canteen wall before editing" width="480"></td>
+    <td><img src="docs/images/prototype/future-prototype/unistow-canteen-placement.png" alt="UniStow lockers beside the wooden partition, to the left of the painting" width="480"></td>
+  </tr>
+</table>
 
 Other images are grouped into [deployment evidence](docs/images/deployment/),
 [hardware screenshots](docs/images/hardware/) and
