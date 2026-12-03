@@ -199,10 +199,10 @@ To include database tests, start PostgreSQL and prefix the command with
 - `frontend/` — Templates, CSS and JavaScript served by FastAPI.
 - `hardware/` — Pi scripts, configuration example and systemd services.
 
-| Document                                                                                                                  | Contents                                                |
-|---------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|
-| [Database](docs/database.md)                                                                                              | Schema, rental rules and payment safeguards             |
-| [Deployment](deploy/README.md)                                                                                            | EC2, TLS, MQTT, backups and update instructions         |
-| [Hardware](hardware/README.md)                                                                                            | Fritzing diagram, wiring and Pi services                |
-| [Testing record](docs/usability-testing.md)                                                                               | Dated observations, screenshots and verification limits |
-| [AI assistance log](docs/AI_Chat_Log.md)                                                                                  | Recorded use of AI during development                   |
+| Document                                    | Contents                                                |
+|---------------------------------------------|---------------------------------------------------------|
+| [Database](docs/database.md)                | Schema, rental rules and payment safeguards             |
+| [Deployment](deploy/README.md)              | EC2, TLS, MQTT, backups and update instructions         |
+| [Hardware](hardware/README.md)              | Fritzing diagram, wiring and Pi services                |
+| [Testing record](docs/usability-testing.md) | Dated observations, screenshots and verification limits |
+| [AI assistance log](docs/AI_Chat_Log.md)    | Recorded use of AI during development                   |
