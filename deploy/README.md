@@ -147,21 +147,21 @@ On 6 November 2026, the EC2 console showed three inbound rules for
 and 443 and restricts SSH (TCP port 22) to a single IPv4 address (`/32`).
 The group has no inbound rule for PostgreSQL (5432) or FastAPI (8000).
 
-![EC2 inbound rules showing public HTTP and HTTPS and SSH restricted to one IPv4 address](../docs/images/deployment/unistow-ec2-inbound-rules.png)
+<a href="../docs/images/deployment/unistow-ec2-inbound-rules.png"><img src="../docs/images/deployment/unistow-ec2-inbound-rules.png" alt="EC2 inbound rules showing public HTTP and HTTPS and SSH restricted to one IPv4 address" width="640"></a>
 
 On 10 November the console showed five IPv4 inbound rules. HTTP (80) and
 HTTPS (443) were public, and three individual /32 source addresses could use
 SSH (22). This screenshot predates the Pi's successful TLS connection on port
 8883 later that evening.
 
-![Five inbound rules on 10 November, cropped to their types and ports](../docs/images/deployment/unistow-ec2-inbound-ports-nov-10.png)
+<a href="../docs/images/deployment/unistow-ec2-inbound-ports-nov-10.png"><img src="../docs/images/deployment/unistow-ec2-inbound-ports-nov-10.png" alt="Five inbound rules on 10 November, cropped to their types and ports" width="640"></a>
 
 On 27 November, the AWS Console showed six inbound IPv4 rules for the attached
 `launch-wizard-2` group: HTTP (80), HTTPS (443) and MQTT/TLS (8883) allowed
 `0.0.0.0/0`, while SSH (22) was limited to three individual `/32` addresses.
 There were no inbound rules for 5432 or 8000. Outbound traffic was unrestricted.
 
-![Six inbound rules on 27 November showing restricted SSH and public HTTP, HTTPS and MQTT over TLS](../docs/images/deployment/unistow-ec2-inbound-rules-2026-11-27.png)
+<a href="../docs/images/deployment/unistow-ec2-inbound-rules-2026-11-27.png"><img src="../docs/images/deployment/unistow-ec2-inbound-rules-2026-11-27.png" alt="Six inbound rules on 27 November showing restricted SSH and public HTTP, HTTPS and MQTT over TLS" width="640"></a>
 
 The MQTT source rule is broader than the setup recommendation above: the broker
 is reachable from any IPv4 address, not just the Pi's network. TLS, passwords
@@ -175,12 +175,12 @@ root volume attached to `unistow-server` at `/dev/sda1` in `eu-north-1`.
 The volume uses the AWS-managed EBS key (`aws/ebs`). This provides encryption
 at rest for the PostgreSQL data stored on that disk.
 
-![EC2 volume encryption details showing Encrypted and the aws/ebs key alias](../docs/images/deployment/unistow-ebs-encryption.png)
+<a href="../docs/images/deployment/unistow-ebs-encryption.png"><img src="../docs/images/deployment/unistow-ebs-encryption.png" alt="EC2 volume encryption details showing Encrypted and the aws/ebs key alias" width="640"></a>
 
 The AWS Console check on 27 November reconfirmed that the attached root volume
 was a 20 GiB gp3 volume marked **Encrypted**, with the key alias `aws/ebs`.
 
-![UniStow root volume on 27 November showing its instance attachment, encryption and aws/ebs key alias](../docs/images/deployment/unistow-ebs-encryption-2026-11-27.png)
+<a href="../docs/images/deployment/unistow-ebs-encryption-2026-11-27.png"><img src="../docs/images/deployment/unistow-ebs-encryption-2026-11-27.png" alt="UniStow root volume on 27 November showing its instance attachment, encryption and aws/ebs key alias" width="640"></a>
 
 This evidence covers the EC2 volume only. See the
 [device security limitations](../hardware/README.md#device-credentials-and-physical-access)
@@ -207,19 +207,19 @@ A read-only SSH check of the running EC2 deployment confirmed:
 - Instance metadata identified `launch-wizard-2` and rejected a request
   without an IMDSv2 token with HTTP 401.
 
-![UniStow EC2 instance summary on 27 November showing Running and IMDSv2 Required](../docs/images/deployment/unistow-ec2-instance-summary-2026-11-27.png)
+<a href="../docs/images/deployment/unistow-ec2-instance-summary-2026-11-27.png"><img src="../docs/images/deployment/unistow-ec2-instance-summary-2026-11-27.png" alt="UniStow EC2 instance summary on 27 November showing Running and IMDSv2 Required" width="640"></a>
 
-![EC2 containers on 27 November showing four running services, app and database health, and published ports](../docs/images/deployment/unistow-ec2-containers-2026-11-27.png)
+<a href="../docs/images/deployment/unistow-ec2-containers-2026-11-27.png"><img src="../docs/images/deployment/unistow-ec2-containers-2026-11-27.png" alt="EC2 containers on 27 November showing four running services, app and database health, and published ports" width="640"></a>
 
-![PostgreSQL TLS evidence on 27 November showing the app's verify-full setting and two TLS 1.3 connections](../docs/images/deployment/unistow-postgres-tls-2026-11-27.png)
+<a href="../docs/images/deployment/unistow-postgres-tls-2026-11-27.png"><img src="../docs/images/deployment/unistow-postgres-tls-2026-11-27.png" alt="PostgreSQL TLS evidence on 27 November showing the app&#x27;s verify-full setting and two TLS 1.3 connections" width="640"></a>
 
-![HTTPS checks on 27 November showing HTTP 200 and successful certificate verification for the public website and internal FastAPI endpoint](../docs/images/deployment/unistow-https-verification-2026-11-27.png)
+<a href="../docs/images/deployment/unistow-https-verification-2026-11-27.png"><img src="../docs/images/deployment/unistow-https-verification-2026-11-27.png" alt="HTTPS checks on 27 November showing HTTP 200 and successful certificate verification for the public website and internal FastAPI endpoint" width="640"></a>
 
-![MQTT TLS check on 27 November showing TLS 1.3 and successful certificate and hostname verification for unistow.app on port 8883](../docs/images/deployment/unistow-mqtt-tls-2026-11-27.png)
+<a href="../docs/images/deployment/unistow-mqtt-tls-2026-11-27.png"><img src="../docs/images/deployment/unistow-mqtt-tls-2026-11-27.png" alt="MQTT TLS check on 27 November showing TLS 1.3 and successful certificate and hostname verification for unistow.app on port 8883" width="640"></a>
 
-![MQTT authentication check on 27 November showing successful app login and rejection of an anonymous connection](../docs/images/deployment/unistow-mqtt-authentication-2026-11-27.png)
+<a href="../docs/images/deployment/unistow-mqtt-authentication-2026-11-27.png"><img src="../docs/images/deployment/unistow-mqtt-authentication-2026-11-27.png" alt="MQTT authentication check on 27 November showing successful app login and rejection of an anonymous connection" width="546"></a>
 
-![MQTT broker configuration and topic access rules on 27 November showing anonymous access disabled and separate command and event permissions for the app and device](../docs/images/deployment/unistow-mqtt-access-rules-2026-11-27.png)
+<a href="../docs/images/deployment/unistow-mqtt-access-rules-2026-11-27.png"><img src="../docs/images/deployment/unistow-mqtt-access-rules-2026-11-27.png" alt="MQTT broker configuration and topic access rules on 27 November showing anonymous access disabled and separate command and event permissions for the app and device" width="640"></a>
 
 Compared with repository commit `c950b85`, 17 of the 22 backend Python files
 matched byte for byte. The other five differed only in whitespace and line
@@ -371,8 +371,9 @@ FastAPI container connected as `unistow-app` with `UNISTOW_MQTT_OPEN=1`, and
 the public site returned HTTP 200. After the prototype wiring was corrected, the
 broker received `closed` and PostgreSQL recorded rental 45 as completed at
 22:45 Dublin time. That check did not demonstrate ordinary website opening during
-an active paid rental; the Mosquitto demonstration remains in the
-[submission checklist](../docs/implementation-plan.md#assessment-checklist).
+an active paid rental. The later
+[27 November check](../docs/usability-testing.md#27-november-2026--correlated-mqtt-and-collection-check-65)
+records a physical rental cycle with correlated MQTT messages.
 
 EC2 instance metadata identified `launch-wizard-2` as the attached security
 group. If the Pi moves to a different network, check that this group allows

@@ -55,8 +55,8 @@ locker bank. Its QR patterns are illustrative.
     <th width="50%">After · Proposed locker placement (AI visualisation)</th>
   </tr>
   <tr>
-    <td><img src="docs/images/prototype/future-prototype/canteen-before.png" alt="Canteen wall before editing" width="480"></td>
-    <td><img src="docs/images/prototype/future-prototype/unistow-canteen-placement.png" alt="UniStow lockers beside the wooden partition, to the left of the painting" width="480"></td>
+    <td><a href="docs/images/prototype/future-prototype/canteen-before.png"><img src="docs/images/prototype/future-prototype/canteen-before.png" alt="Canteen wall before editing" width="360"></a></td>
+    <td><a href="docs/images/prototype/future-prototype/unistow-canteen-placement.png"><img src="docs/images/prototype/future-prototype/unistow-canteen-placement.png" alt="UniStow lockers beside the wooden partition, to the left of the painting" width="360"></a></td>
   </tr>
 </table>
 
@@ -205,6 +205,5 @@ To include database tests, start PostgreSQL and prefix the command with
 | [Deployment](deploy/README.md)                                                                                            | EC2, TLS, MQTT, backups and update instructions         |
 | [Hardware](hardware/README.md)                                                                                            | Fritzing diagram, wiring and Pi services                |
 | [Testing record](docs/usability-testing.md)                                                                               | Dated observations, screenshots and verification limits |
-| [Submission checklist](docs/implementation-plan.md)                                                                       | Remaining checks, deadline and submission files         |
 | [AI assistance log](docs/AI_Chat_Log.md)                                                                                  | Recorded use of AI during development                   |
 | [CA cover sheet](docs/submission/ca-cover-sheet.pdf) and [AI usage cover sheet](docs/submission/ai-usage-cover-sheet.pdf) | Completed submission documents                          |

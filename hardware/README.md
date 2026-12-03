@@ -10,7 +10,7 @@ Open [unistow-wiring.fzz](unistow-wiring.fzz) in Fritzing and select **Breadboar
 The diagram uses a half+ breadboard and shows the Locker 4 servo and magnetic
 door contact. The PNG export is shown below.
 
-![Locker 4 breadboard wiring](../docs/images/hardware/unistow-wiring.png)
+<a href="../docs/images/hardware/unistow-wiring.png"><img src="../docs/images/hardware/unistow-wiring.png" alt="Locker 4 breadboard wiring" width="640"></a>
 
 | Connection          | Raspberry Pi header     | Route                                 | Wire colour |
 |---------------------|-------------------------|---------------------------------------|-------------|
@@ -38,9 +38,9 @@ actual Pi 400 and
 the [official Raspberry Pi GPIO reference](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html)
 when identifying contacts.
 
-![Pi 400 header with red, black, brown, orange and yellow jumper wires, photographed on 27 November 2026](../docs/images/hardware/unistow-pi-header-2026-11-27.jpeg)
+<a href="../docs/images/hardware/unistow-pi-header-2026-11-27.jpeg"><img src="../docs/images/hardware/unistow-pi-header-2026-11-27.jpeg" alt="Pi 400 header with red, black, brown, orange and yellow jumper wires, photographed on 27 November 2026" width="240"></a>
 
-![Magnetic contact joined to black and orange jumpers at breadboard A10 and A15, with the servo leads connected separately](../docs/images/hardware/unistow-contact-breadboard-2026-11-27.jpeg)
+<a href="../docs/images/hardware/unistow-contact-breadboard-2026-11-27.jpeg"><img src="../docs/images/hardware/unistow-contact-breadboard-2026-11-27.jpeg" alt="Magnetic contact joined to black and orange jumpers at breadboard A10 and A15, with the servo leads connected separately" width="240"></a>
 
 These original photographs record the physical connections. The
 [rental #59 walkthrough](../docs/usability-testing.md#27-november-2026--locker-4-rental-walkthrough-59)
@@ -123,7 +123,7 @@ The author supplied the following output from an authenticated SSH session:
   The block-device listing showed no LUKS/dm-crypt layer protecting that root
   partition. File-level encryption was not checked.
 
-![Pi service status, credential file permissions and SD-card layout on 27 November](../docs/images/hardware/unistow-pi-security-check-2026-11-27.png)
+<a href="../docs/images/hardware/unistow-pi-security-check-2026-11-27.png"><img src="../docs/images/hardware/unistow-pi-security-check-2026-11-27.png" alt="Pi service status, credential file permissions and SD-card layout on 27 November" width="640"></a>
 
 A further check of the configuration file and established TCP connections showed:
 
@@ -134,7 +134,7 @@ A further check of the configuration file and established TCP connections showed
 - `python3` PID `1309`, matching the earlier service output, had an established
   TCP connection from the Pi to `13.61.161.1:8883`.
 
-![Pi configuration and established TCP connection on 27 November showing the HTTPS address, physical MQTT mode, credential presence and connection to the EC2 broker](../docs/images/hardware/unistow-pi-network-check-2026-11-27.png)
+<a href="../docs/images/hardware/unistow-pi-network-check-2026-11-27.png"><img src="../docs/images/hardware/unistow-pi-network-check-2026-11-27.png" alt="Pi configuration and established TCP connection on 27 November showing the HTTPS address, physical MQTT mode, credential presence and connection to the EC2 broker" width="640"></a>
 
 The EC2 app log showed five recent `POST /api/device/heartbeat` requests returning
 HTTP 200. At 19:52:38 UTC, PostgreSQL recorded Locker 4 as `closed` and
@@ -142,7 +142,7 @@ HTTP 200. At 19:52:38 UTC, PostgreSQL recorded Locker 4 as `closed` and
 fresh updates through the API endpoint protected by the device key; it is not
 an independent check of the physical latch.
 
-![EC2 heartbeat evidence on 27 November showing successful device API requests and a Locker 4 database update 1.8 seconds before the check](../docs/images/hardware/unistow-pi-heartbeat-2026-11-27.png)
+<a href="../docs/images/hardware/unistow-pi-heartbeat-2026-11-27.png"><img src="../docs/images/hardware/unistow-pi-heartbeat-2026-11-27.png" alt="EC2 heartbeat evidence on 27 November showing successful device API requests and a Locker 4 database update 1.8 seconds before the check" width="640"></a>
 
 An authenticated, read-only MQTT subscriber on EC2 received two non-retained
 messages from `unistow/locker-4/events` over TLS. Both reported `door: closed`
@@ -150,7 +150,7 @@ and `ready: True`; their ages, calculated from `observed_at` using the EC2 clock
 rounded to `0.0` seconds. The probe deliberately disconnected after the second
 reading; the trailing disconnected-client log refers to that test subscriber.
 
-![Live MQTT telemetry on 27 November showing two Locker 4 readings with closed door state, readiness and ages rounded to 0.0 seconds](../docs/images/hardware/unistow-pi-mqtt-telemetry-2026-11-27.png)
+<a href="../docs/images/hardware/unistow-pi-mqtt-telemetry-2026-11-27.png"><img src="../docs/images/hardware/unistow-pi-mqtt-telemetry-2026-11-27.png" alt="Live MQTT telemetry on 27 November showing two Locker 4 readings with closed door state, readiness and ages rounded to 0.0 seconds" width="565"></a>
 
 These checks did not exercise a physical opening or collection cycle.
 

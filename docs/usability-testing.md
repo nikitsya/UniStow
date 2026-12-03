@@ -3,7 +3,6 @@
 This is a dated record of observations and verification, not a description of
 every current screen. Earlier entries include PayBox, PubNub and previous colours.
 Test totals refer to separate runs, not a combined or current test count.
-Outstanding checks are tracked in the [submission checklist](implementation-plan.md).
 
 ## 25–26 October 2026 — Local PayBox prototype
 
@@ -107,15 +106,15 @@ still shows it as closed.
 With a paid, active rental, the renter tapped **Open locker**. The phone displayed
 “Delivery is uncertain. Check the locker.” A separate check on the Pi showed the controller service was inactive.
 
-| Raspberry Pi desktop (setup)                                               | Controller status                                                                               | Renter’s phone after tapping Open locker                                                     |
-|----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| ![Locker scripts on the Pi desktop](images/hardware/locker-pi-desktop.png) | ![Terminal showing the locker service as inactive](images/hardware/locker-service-inactive.png) | ![Active rental showing the delivery warning](images/testing/locker-opening-unconfirmed.png) |
+| Raspberry Pi desktop (setup)                                                                                                                             | Controller status                                                                                                                                                                   | Renter’s phone after tapping Open locker                                                                                                                                           |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/hardware/locker-pi-desktop.png"><img src="images/hardware/locker-pi-desktop.png" alt="Locker scripts on the Pi desktop" width="320"></a> | <a href="images/hardware/locker-service-inactive.png"><img src="images/hardware/locker-service-inactive.png" alt="Terminal showing the locker service as inactive" width="320"></a> | <a href="images/testing/locker-opening-unconfirmed.png"><img src="images/testing/locker-opening-unconfirmed.png" alt="Active rental showing the delivery warning" width="220"></a> |
 
 **Reconnection test passed.** After the original request expired, the renter restarted the controller on the Pi and
 confirmed the service was active. The latch stayed in place until the renter tapped **Open locker** again on the phone.
 The renter then saw the latch turn.
 
-![Pi terminal showing the locker service as active after startup](images/hardware/locker-service-active.png)
+<a href="images/hardware/locker-service-active.png"><img src="images/hardware/locker-service-active.png" alt="Pi terminal showing the locker service as active after startup" width="640"></a>
 
 ### Verification notes and remaining checks
 
@@ -125,8 +124,7 @@ cases, and one physical-command test run recorded 17 errors when the test proces
 The phone observations above come from the real locker, independently of those automated runs.
 
 After that deployment, the published dialogue, payment and live-update assets
-matched the checked release. The [submission checklist](implementation-plan.md#additional-prototype-testing)
-tracks remaining manual checks and links to later results.
+matched the checked release. Later entries below record subsequent manual checks.
 The one-hour token-renewal check applied to PubNub and is no longer part of the
 Mosquitto setup.
 
@@ -222,7 +220,7 @@ The message above the buttons explains that the paid rental period has ended
 and asks the renter to finish the rental to stop daily charges. Paying an
 extra-day charge does not mark the rental as completed.
 
-![Rental 43 showing a EUR 1 rental cost, EUR 1 paid extra-day charge and EUR 2 total](images/testing/overdue-rental-payment-summary.png)
+<a href="images/testing/overdue-rental-payment-summary.png"><img src="images/testing/overdue-rental-payment-summary.png" alt="Rental 43 showing a EUR 1 rental cost, EUR 1 paid extra-day charge and EUR 2 total" width="640"></a>
 
 *Evidence supplied on 10 November 2026: the deployed desktop page after one
 successful test-mode extra-day payment.*
@@ -258,7 +256,7 @@ original EUR 1 rental payment and the
 unpaid EUR 1 balance; it does not mean EUR 2 has been collected. Finish rental
 remains available, while ordinary opening is disabled.
 
-![Rental 44 with an unpaid extra-day charge and Finish rental still available](images/testing/overdue-payment-declined.png)
+<a href="images/testing/overdue-payment-declined.png"><img src="images/testing/overdue-payment-declined.png" alt="Rental 44 with an unpaid extra-day charge and Finish rental still available" width="640"></a>
 
 *Desktop evidence supplied on 10 November 2026, before the Pay outstanding
 button and revised failed-payment message were added. This screenshot does not
@@ -273,14 +271,14 @@ Completed, Payment incomplete and Extra days · unpaid EUR 1.00. It retained
 Pay outstanding EUR 1.00 and explained that the rental had ended but the balance
 still needed paying.
 
-![Completed rental 44 retaining its unpaid balance and Pay outstanding button](images/testing/completed-rental-outstanding-balance.png)
+<a href="images/testing/completed-rental-outstanding-balance.png"><img src="images/testing/completed-rental-outstanding-balance.png" alt="Completed rental 44 retaining its unpaid balance and Pay outstanding button" width="640"></a>
 
 The renter then paid through hosted Stripe Checkout. On return, the page kept
 the rental Completed, changed Payment to Paid and Extra days to paid, and removed
 the payment button. Total remained EUR 2.00: the original EUR 1 rental cost plus
 the now-paid EUR 1 extra-day charge.
 
-![Completed rental 44 after the outstanding extra-day payment succeeded](images/testing/completed-rental-balance-paid.png)
+<a href="images/testing/completed-rental-balance-paid.png"><img src="images/testing/completed-rental-balance-paid.png" alt="Completed rental 44 after the outstanding extra-day payment succeeded" width="640"></a>
 
 Read-only verification against EC2 and Stripe confirmed one recovery record,
 marked paid, and a successful test-mode recovery PaymentIntent with 100 cents
@@ -298,7 +296,7 @@ shows Tuesday 10 November at 01:27. Rental 45 is Active, Payment is Paid and the
 door is Closed. The total is EUR 1.00, with the rental ending on 10 November
 2026 at 18:00. The screenshot is preserved with its visible date and time.
 
-![Rental 45 before its automatic billing deadline, with the desktop date and time visible](images/testing/rental-45-before-automatic-deadline.png)
+<a href="images/testing/rental-45-before-automatic-deadline.png"><img src="images/testing/rental-45-before-automatic-deadline.png" alt="Rental 45 before its automatic billing deadline, with the desktop date and time visible" width="640"></a>
 
 The automatic test billing worker had been enabled on EC2. A preceding
 read-only database check confirmed the saved payment method, consent version
@@ -318,7 +316,7 @@ remains EUR 1.00. This matches the expected renter-facing result after the
 10 November 2026 deadline at 18:00 Europe/Dublin. At capture, the door state
 was Unknown and both locker controls were unavailable.
 
-![Rental 45 after its deadline, showing a paid extra day and a total of EUR 2.00](images/testing/rental-45-after-automatic-deadline.png)
+<a href="images/testing/rental-45-after-automatic-deadline.png"><img src="images/testing/rental-45-after-automatic-deadline.png" alt="Rental 45 after its deadline, showing a paid extra day and a total of EUR 2.00" width="640"></a>
 
 A read-only Stripe sandbox search on the evening of 10 November matched
 rental ID 45 and charge date 2026-11-10. It returned exactly one PaymentIntent,
@@ -346,8 +344,8 @@ with outstanding charges remain accessible for payment even outside the last fiv
 Local PostgreSQL fixtures covered completion ordering, seven rentals reduced to
 five entries, repeated loads, an empty current list, restored sessions and owner-only
 access. A 390 × 844 Chrome preview showed no horizontal overflow. These were
-local checks; the signed-out/signed-in check on the deployed site remains in the
-[submission checklist](implementation-plan.md#additional-prototype-testing).
+local checks; the signed-out/signed-in check on the deployed site was still
+outstanding at this point.
 
 After a phone review, completed entries became muted, non-clickable summaries.
 They no longer imply that the renter can reopen or finish the rental. Only an
@@ -371,7 +369,7 @@ access/collection and support. **Available 0** and grey cards reflect the restri
 completed debt is no longer labelled **Continue rental**. Current rentals retain
 their management links and normal access checks.
 
-![Updated home page showing the spaced balance notice, underlined rental link and Available 0](images/testing/unpaid-balance-ec2-lockers.png)
+<a href="images/testing/unpaid-balance-ec2-lockers.png"><img src="images/testing/unpaid-balance-ec2-lockers.png" alt="Updated home page showing the spaced balance notice, underlined rental link and Available 0" width="220"></a>
 
 The layout check found matching content widths across the home, My rentals and
 Contact pages: 544 pixels at a 1512-pixel viewport and 320 pixels at 360 pixels,
@@ -386,14 +384,14 @@ the [W3C guidance on use of colour](https://www.w3.org/WAI/WCAG21/Understanding/
 A separate amber treatment is used for payments awaiting confirmation without
 a confirmed unpaid balance; that state is not shown in these captures.
 
-![Updated My rentals page showing the balance notice above No current rentals and Recently completed](images/testing/unpaid-balance-ec2-my-rentals.png)
+<a href="images/testing/unpaid-balance-ec2-my-rentals.png"><img src="images/testing/unpaid-balance-ec2-my-rentals.png" alt="Updated My rentals page showing the balance notice above No current rentals and Recently completed" width="220"></a>
 
 The separate history view shows square completed-rental cards and the shorter
 description, **Your last five completed rentals.** Rental #50 retains a **View outstanding payment** link; completed
 rentals without debt remain
 non-interactive summaries.
 
-![Updated rental history showing square cards and the outstanding-payment link for Rental 50](images/testing/unpaid-balance-ec2-rental-history.png)
+<a href="images/testing/unpaid-balance-ec2-rental-history.png"><img src="images/testing/unpaid-balance-ec2-rental-history.png" alt="Updated rental history showing square cards and the outstanding-payment link for Rental 50" width="220"></a>
 
 ### Completed rental and recovery action
 
@@ -407,7 +405,7 @@ controls for this completed rental. The repeated account-wide balance notice
 has been removed from this detail page so that the rental information and
 recovery action appear directly below the header.
 
-![Updated completed-rental detail without the account banner, showing EUR 1.00 unpaid and Pay outstanding EUR 1.00](images/testing/unpaid-balance-ec2-rental-payment.png)
+<a href="images/testing/unpaid-balance-ec2-rental-payment.png"><img src="images/testing/unpaid-balance-ec2-rental-payment.png" alt="Updated completed-rental detail without the account banner, showing EUR 1.00 unpaid and Pay outstanding EUR 1.00" width="220"></a>
 
 ### EC2 check: debt on Locker 5 blocks a new Locker 4 rental
 
@@ -457,7 +455,7 @@ The author supplied a capture of the Lockers page showing **All lockers 9**
 and **Available 1**. Locker 4 was labelled **Small**, **EUR 1.00 per day** and **Available**; the other fully visible
 cards were labelled **Unavailable**.
 
-![Lockers page on 27 November showing Locker 4 available at EUR 1.00 per day and one available locker out of nine](images/testing/locker-4-available-2026-11-27.png)
+<a href="images/testing/locker-4-available-2026-11-27.png"><img src="images/testing/locker-4-available-2026-11-27.png" alt="Lockers page on 27 November showing Locker 4 available at EUR 1.00 per day and one available locker out of nine" width="221"></a>
 
 The supplied interface captures do not include the browser address bar.
 Separate HTTPS and device checks are recorded in the
@@ -470,9 +468,9 @@ while the overdue-charge consent was
 unchecked and enabled once it was checked. These captures show the two interface
 states; they do not test whether the server rejects a request without consent.
 
-| Consent unchecked                                                                                                                                         | Consent checked                                                                                                                                       |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![Two-day Locker 4 booking with unchecked consent and a disabled Reserve locker button](images/testing/locker-4-booking-consent-unchecked-2026-11-27.png) | ![Two-day Locker 4 booking with checked consent and an enabled Reserve locker button](images/testing/locker-4-booking-consent-checked-2026-11-27.png) |
+| Consent unchecked                                                                                                                                                                                                                                                  | Consent checked                                                                                                                                                                                                                                              |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/locker-4-booking-consent-unchecked-2026-11-27.png"><img src="images/testing/locker-4-booking-consent-unchecked-2026-11-27.png" alt="Two-day Locker 4 booking with unchecked consent and a disabled Reserve locker button" width="221"></a> | <a href="images/testing/locker-4-booking-consent-checked-2026-11-27.png"><img src="images/testing/locker-4-booking-consent-checked-2026-11-27.png" alt="Two-day Locker 4 booking with checked consent and an enabled Reserve locker button" width="221"></a> |
 
 ### Pending reservation and cancellation dialogue
 
@@ -482,9 +480,9 @@ payment and cancellation. The cancellation dialogue offered **Keep** and **Cance
 confirmed or the locker being
 released through that action.
 
-| Pending reservation                                                                                         | Cancellation dialogue                                                                                                            |
-|-------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| ![Reservation 59 pending payment of EUR 2.00 for Locker 4](images/testing/rental-59-pending-2026-11-27.png) | ![Reservation cancellation dialogue with Keep and Cancel actions](images/testing/rental-59-cancellation-dialogue-2026-11-27.png) |
+| Pending reservation                                                                                                                                                                                 | Cancellation dialogue                                                                                                                                                                                                                  |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-59-pending-2026-11-27.png"><img src="images/testing/rental-59-pending-2026-11-27.png" alt="Reservation 59 pending payment of EUR 2.00 for Locker 4" width="221"></a> | <a href="images/testing/rental-59-cancellation-dialogue-2026-11-27.png"><img src="images/testing/rental-59-cancellation-dialogue-2026-11-27.png" alt="Reservation cancellation dialogue with Keep and Cancel actions" width="221"></a> |
 
 ### Sandbox checkout and active rental
 
@@ -493,9 +491,9 @@ reservation **#59** displayed **Active**, **Paid**, **Door: Closed** and **Payme
 active.** The total and end date were unchanged, and **Open locker** and **Finish rental** were shown as available
 actions.
 
-| Stripe sandbox checkout                                                                                                           | Active, paid rental                                                                                                                                      |
-|-----------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![Stripe Sandbox checkout showing EUR 2.00 for a two-day Locker 4 rental](images/testing/rental-59-stripe-sandbox-2026-11-27.png) | ![Reservation 59 showing Active, Paid, a closed door and the locker opening and collection actions](images/testing/rental-59-active-paid-2026-11-27.png) |
+| Stripe sandbox checkout                                                                                                                                                                                                          | Active, paid rental                                                                                                                                                                                                                                  |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-59-stripe-sandbox-2026-11-27.png"><img src="images/testing/rental-59-stripe-sandbox-2026-11-27.png" alt="Stripe Sandbox checkout showing EUR 2.00 for a two-day Locker 4 rental" width="221"></a> | <a href="images/testing/rental-59-active-paid-2026-11-27.png"><img src="images/testing/rental-59-active-paid-2026-11-27.png" alt="Reservation 59 showing Active, Paid, a closed door and the locker opening and collection actions" width="221"></a> |
 
 ### Opening and securing the locker
 
@@ -503,9 +501,9 @@ The opening request showed **Open the door once it unlocks.**, followed by **Doo
 open.** Both opening and finishing
 actions appeared disabled in those captures.
 
-| Opening requested                                                                                                                                  | Door reported open                                                                                                                |
-|----------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-| ![Reservation 59 asking the renter to open the door once unlocked, with actions disabled](images/testing/rental-59-opening-request-2026-11-27.png) | ![Reservation 59 showing Door Open and disabled opening and finishing actions](images/testing/rental-59-door-open-2026-11-27.png) |
+| Opening requested                                                                                                                                                                                                                                  | Door reported open                                                                                                                                                                                                          |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-59-opening-request-2026-11-27.png"><img src="images/testing/rental-59-opening-request-2026-11-27.png" alt="Reservation 59 asking the renter to open the door once unlocked, with actions disabled" width="221"></a> | <a href="images/testing/rental-59-door-open-2026-11-27.png"><img src="images/testing/rental-59-door-open-2026-11-27.png" alt="Reservation 59 showing Door Open and disabled opening and finishing actions" width="221"></a> |
 
 After closing, the page showed **Door: Closed** and **Securing your locker…**.
 A later capture showed the opening action available while **Finish rental**
@@ -513,9 +511,9 @@ remained disabled; the finishing dialogue was accessible in a subsequent capture
 The author separately confirmed that the real door opened after the button
 request and that the latch held it shut after closing.
 
-| Securing the locker                                                                                                                    | Subsequent closed-door view                                                                                                                                           |
-|----------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![Reservation 59 showing Door Closed and Securing your locker with actions disabled](images/testing/rental-59-securing-2026-11-27.png) | ![Reservation 59 showing a closed door, an available Open locker action and a disabled Finish rental action](images/testing/rental-59-closed-controls-2026-11-27.png) |
+| Securing the locker                                                                                                                                                                                                             | Subsequent closed-door view                                                                                                                                                                                                                                           |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-59-securing-2026-11-27.png"><img src="images/testing/rental-59-securing-2026-11-27.png" alt="Reservation 59 showing Door Closed and Securing your locker with actions disabled" width="221"></a> | <a href="images/testing/rental-59-closed-controls-2026-11-27.png"><img src="images/testing/rental-59-closed-controls-2026-11-27.png" alt="Reservation 59 showing a closed door, an available Open locker action and a disabled Finish rental action" width="221"></a> |
 
 ### Collection and completion
 
@@ -525,26 +523,26 @@ close. The subsequent rental page displayed the collection instruction with
 both action buttons disabled. Two identical captures of that waiting state
 were supplied; one is retained here.
 
-| Active rental in My rentals                                                                                                   | Finishing dialogue                                                                                                                    |
-|-------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| ![My rentals showing active rental 59 above previous completed rentals](images/testing/rental-59-current-list-2026-11-27.png) | ![Finish rental dialogue explaining collection and door opening and closing](images/testing/rental-59-finish-dialogue-2026-11-27.png) |
+| Active rental in My rentals                                                                                                                                                                                                | Finishing dialogue                                                                                                                                                                                                                    |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-59-current-list-2026-11-27.png"><img src="images/testing/rental-59-current-list-2026-11-27.png" alt="My rentals showing active rental 59 above previous completed rentals" width="221"></a> | <a href="images/testing/rental-59-finish-dialogue-2026-11-27.png"><img src="images/testing/rental-59-finish-dialogue-2026-11-27.png" alt="Finish rental dialogue explaining collection and door opening and closing" width="221"></a> |
 
-| Collection in progress                                                                                                                 | Completed rental                                                                                                                                        |
-|----------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![Reservation 59 displaying the collection instruction with both actions disabled](images/testing/rental-59-collecting-2026-11-27.png) | ![Reservation 59 showing Completed, Paid and the rental completion message without opening controls](images/testing/rental-59-completed-2026-11-27.png) |
+| Collection in progress                                                                                                                                                                                                            | Completed rental                                                                                                                                                                                                                                  |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-59-collecting-2026-11-27.png"><img src="images/testing/rental-59-collecting-2026-11-27.png" alt="Reservation 59 displaying the collection instruction with both actions disabled" width="221"></a> | <a href="images/testing/rental-59-completed-2026-11-27.png"><img src="images/testing/rental-59-completed-2026-11-27.png" alt="Reservation 59 showing Completed, Paid and the rental completion message without opening controls" width="221"></a> |
 
 The final detail page showed **Completed**, **Paid** and **EUR 2.00**, with
 opening and finishing controls removed. My rentals then showed **No current
 rentals**, with **Rental #59 · Locker 4** first in the completed history at **20:05 on 27 November 2026** (Ireland
 time).
 
-![My rentals showing no current rentals and rental 59 completed at 20:05 on 27 November](images/testing/rental-59-completed-history-2026-11-27.png)
+<a href="images/testing/rental-59-completed-history-2026-11-27.png"><img src="images/testing/rental-59-completed-history-2026-11-27.png" alt="My rentals showing no current rentals and rental 59 completed at 20:05 on 27 November" width="221"></a>
 
 The author identified the final Lockers capture as taken after **Finish rental**.
 It showed Locker 4 available again and the count restored to **Available 1**,
 completing the displayed journey from availability through rental to release.
 
-![Lockers page after rental 59 showing Locker 4 available again and Available 1](images/testing/locker-4-available-after-rental-59-2026-11-27.png)
+<a href="images/testing/locker-4-available-after-rental-59-2026-11-27.png"><img src="images/testing/locker-4-available-after-rental-59-2026-11-27.png" alt="Lockers page after rental 59 showing Locker 4 available again and Available 1" width="221"></a>
 
 ### Database confirmation
 
@@ -555,7 +553,7 @@ completion minute shown in
 My rentals. The query also found a `payment_events` row for the same Checkout
 session (`stripe_event_recorded = true`).
 
-![EC2 PostgreSQL result for rental 59 showing completed status, paid status, 200 cents, confirmation and completion times, and a matching payment-event record](images/testing/rental-59-database-completion-2026-11-27.png)
+<a href="images/testing/rental-59-database-completion-2026-11-27.png"><img src="images/testing/rental-59-database-completion-2026-11-27.png" alt="EC2 PostgreSQL result for rental 59 showing completed status, paid status, 200 cents, confirmation and completion times, and a matching payment-event record" width="562"></a>
 
 A further read-only check at 23:32 UTC found the stored collection command
 `d4c20ebe-81bc-4b1b-9937-0966876e1840` for rental #59. It was dispatched at
@@ -588,9 +586,9 @@ rentals**, with a link to rental #52. The detail page showed **Completed** and *
 in unpaid extra days. The **EUR 2.00** total includes both; the payment action
 requests only the outstanding **EUR 1.00**.
 
-| Separate-account balance notice                                                                                                                 | Completed rental with an outstanding balance                                                                                                                    |
-|-------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![My rentals showing the separate account's EUR 1.00 balance for rental 52 on Locker 5](images/testing/rental-52-balance-notice-2026-11-27.png) | ![Completed rental 52 showing EUR 1.00 in unpaid extra days and a Pay outstanding EUR 1.00 action](images/testing/rental-52-outstanding-payment-2026-11-27.png) |
+| Separate-account balance notice                                                                                                                                                                                                                     | Completed rental with an outstanding balance                                                                                                                                                                                                                        |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-52-balance-notice-2026-11-27.png"><img src="images/testing/rental-52-balance-notice-2026-11-27.png" alt="My rentals showing the separate account&#x27;s EUR 1.00 balance for rental 52 on Locker 5" width="221"></a> | <a href="images/testing/rental-52-outstanding-payment-2026-11-27.png"><img src="images/testing/rental-52-outstanding-payment-2026-11-27.png" alt="Completed rental 52 showing EUR 1.00 in unpaid extra days and a Pay outstanding EUR 1.00 action" width="221"></a> |
 
 The same account's Lockers page showed the balance notice, **Available 0** and
 an empty result with the available filter selected. In contrast, the account
@@ -598,7 +596,7 @@ used for rental #59 showed Locker 4 available after completion. The displayed
 count reflects what that account can book; it does not mean all lockers are
 physically occupied.
 
-![Separate account's Lockers page showing the rental 52 balance notice and Available 0 with an empty available filter](images/testing/rental-52-blocked-availability-2026-11-27.png)
+<a href="images/testing/rental-52-blocked-availability-2026-11-27.png"><img src="images/testing/rental-52-blocked-availability-2026-11-27.png" alt="Separate account&#x27;s Lockers page showing the rental 52 balance notice and Available 0 with an empty available filter" width="221"></a>
 
 These captures verify the account-specific balance and availability presentation.
 They do not show a repayment, a real card decline or a fresh API attempt to book
@@ -617,13 +615,13 @@ listed **Rental #60 · Active**. The other account's Lockers page showed **Unava
 The owner's available count was also zero: access to their existing rental
 remained available through **Continue rental**.
 
-| Owner's Lockers page                                                                                                                | Other account's Lockers page                                                                                                                                         |
-|-------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![Owner's Lockers page showing Continue rental for Locker 4 and Available 0](images/testing/rental-60-owner-lockers-2026-11-27.png) | ![Other account's Lockers page showing Locker 4 unavailable and Available 0 without a balance notice](images/testing/rental-60-other-account-lockers-2026-11-27.png) |
+| Owner's Lockers page                                                                                                                                                                                                                   | Other account's Lockers page                                                                                                                                                                                                                                                    |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-60-owner-lockers-2026-11-27.png"><img src="images/testing/rental-60-owner-lockers-2026-11-27.png" alt="Owner&#x27;s Lockers page showing Continue rental for Locker 4 and Available 0" width="221"></a> | <a href="images/testing/rental-60-other-account-lockers-2026-11-27.png"><img src="images/testing/rental-60-other-account-lockers-2026-11-27.png" alt="Other account&#x27;s Lockers page showing Locker 4 unavailable and Available 0 without a balance notice" width="221"></a> |
 
-| Paid rental details                                                                                                               | Owner's My rentals page                                                                                                    |
-|-----------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
-| ![Rental 60 showing Active, Paid and EUR 1.00 for a one-day Locker 4 rental](images/testing/rental-60-active-paid-2026-11-27.png) | ![Owner's My rentals page listing active rental 60 for Locker 4](images/testing/rental-60-owner-my-rentals-2026-11-27.png) |
+| Paid rental details                                                                                                                                                                                                           | Owner's My rentals page                                                                                                                                                                                                          |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-60-active-paid-2026-11-27.png"><img src="images/testing/rental-60-active-paid-2026-11-27.png" alt="Rental 60 showing Active, Paid and EUR 1.00 for a one-day Locker 4 rental" width="221"></a> | <a href="images/testing/rental-60-owner-my-rentals-2026-11-27.png"><img src="images/testing/rental-60-owner-my-rentals-2026-11-27.png" alt="Owner&#x27;s My rentals page listing active rental 60 for Locker 4" width="221"></a> |
 
 The unpaid-reservation result is recorded from the author's manual test report;
 no pending-phase capture was supplied for this two-account check.
@@ -638,15 +636,15 @@ Stopping `uniflow-locker` on the Pi produced `inactive`. The rental page then
 showed **Door: Unknown**, a temporary-unavailability notice and both actions
 disabled. Starting the service produced `active`; the page returned to **Door: Closed** with the controls available.
 
-| Controller stopped                                                                                                                | Controller restarted                                                                                                               |
-|-----------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
-| ![Pi terminal showing uniflow-locker inactive after systemctl stop](images/hardware/unistow-pi-controller-stopped-2026-11-27.png) | ![Pi terminal showing uniflow-locker active after systemctl start](images/hardware/unistow-pi-controller-restarted-2026-11-27.png) |
+| Controller stopped                                                                                                                                                                                                                     | Controller restarted                                                                                                                                                                                                                      |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/hardware/unistow-pi-controller-stopped-2026-11-27.png"><img src="images/hardware/unistow-pi-controller-stopped-2026-11-27.png" alt="Pi terminal showing uniflow-locker inactive after systemctl stop" width="320"></a> | <a href="images/hardware/unistow-pi-controller-restarted-2026-11-27.png"><img src="images/hardware/unistow-pi-controller-restarted-2026-11-27.png" alt="Pi terminal showing uniflow-locker active after systemctl start" width="320"></a> |
 
-| Before stopping the controller                                                                                                                                | Controller offline                                                                                                                                                  |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![Active paid rental 61 showing a closed door and available controls before the interruption](images/testing/rental-61-before-controller-stop-2026-11-27.png) | ![Rental 61 showing Door Unknown, temporary unavailability and disabled opening and finishing controls](images/testing/rental-61-controller-offline-2026-11-27.png) |
+| Before stopping the controller                                                                                                                                                                                                                                       | Controller offline                                                                                                                                                                                                                                                     |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-61-before-controller-stop-2026-11-27.png"><img src="images/testing/rental-61-before-controller-stop-2026-11-27.png" alt="Active paid rental 61 showing a closed door and available controls before the interruption" width="221"></a> | <a href="images/testing/rental-61-controller-offline-2026-11-27.png"><img src="images/testing/rental-61-controller-offline-2026-11-27.png" alt="Rental 61 showing Door Unknown, temporary unavailability and disabled opening and finishing controls" width="220"></a> |
 
-![Rental 61 showing Door Closed and available controls after the controller was restarted](images/testing/rental-61-controller-restored-2026-11-27.png)
+<a href="images/testing/rental-61-controller-restored-2026-11-27.png"><img src="images/testing/rental-61-controller-restored-2026-11-27.png" alt="Rental 61 showing Door Closed and available controls after the controller was restarted" width="220"></a>
 
 The author also pressed **Open locker** at approximately the same time as
 stopping the service. The interface first displayed **Unlocking…**, then **We couldn’t confirm whether the locker
@@ -655,9 +653,9 @@ again.** The author observed that the real door did not open during this attempt
 The initial message describes a request in progress; it does not confirm latch
 movement.
 
-| Request in progress                                                                                                                                     | Opening unconfirmed                                                                                                                                           |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![Rental 61 showing Unlocking with both actions disabled during the interrupted request](images/testing/rental-61-interrupted-unlocking-2026-11-27.png) | ![Rental 61 warning that opening could not be confirmed and asking the renter to check the door](images/testing/rental-61-opening-unconfirmed-2026-11-27.png) |
+| Request in progress                                                                                                                                                                                                                                           | Opening unconfirmed                                                                                                                                                                                                                                               |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-61-interrupted-unlocking-2026-11-27.png"><img src="images/testing/rental-61-interrupted-unlocking-2026-11-27.png" alt="Rental 61 showing Unlocking with both actions disabled during the interrupted request" width="221"></a> | <a href="images/testing/rental-61-opening-unconfirmed-2026-11-27.png"><img src="images/testing/rental-61-opening-unconfirmed-2026-11-27.png" alt="Rental 61 warning that opening could not be confirmed and asking the renter to check the door" width="221"></a> |
 
 After waiting and restarting the controller following that failed attempt, the
 author confirmed that the door stayed shut without any button presses. A fresh **Open locker** request then opened it.
@@ -679,7 +677,7 @@ times are as displayed in the Pi journal.
 | 22:45:49 | Door reported open.                                       |
 | 22:45:51 | Closing commanded again at 1500 us; door reported closed. |
 
-![Pi journal showing closing at 22:45:47, latch retraction at 22:45:48, an open door report at 22:45:49 and renewed closing with a closed door report at 22:45:51](images/hardware/unistow-pi-light-closure-2026-11-27.png)
+<a href="images/hardware/unistow-pi-light-closure-2026-11-27.png"><img src="images/hardware/unistow-pi-light-closure-2026-11-27.png" alt="Pi journal showing closing at 22:45:47, latch retraction at 22:45:48, an open door report at 22:45:49 and renewed closing with a closed door report at 22:45:51" width="640"></a>
 
 The author confirmed that the latch retracted automatically when the door came
 ajar, without another **Open locker** request, and held the door shut after it
@@ -699,14 +697,14 @@ Locker 4 appeared unavailable. After signing in, the account menu offered **Sign
 **Continue rental**. Reopening it
 returned to the same unpaid reservation.
 
-| Signed out                                                                                                                                    | Signed back in                                                                                                     |
-|-----------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| ![Signed-out account menu offering Create account and Sign in, with Locker 4 unavailable](images/testing/rental-62-signed-out-2026-11-27.png) | ![Signed-in account menu and Locker 4 offering Continue rental](images/testing/rental-62-signed-in-2026-11-27.png) |
+| Signed out                                                                                                                                                                                                                               | Signed back in                                                                                                                                                                                               |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-62-signed-out-2026-11-27.png"><img src="images/testing/rental-62-signed-out-2026-11-27.png" alt="Signed-out account menu offering Create account and Sign in, with Locker 4 unavailable" width="221"></a> | <a href="images/testing/rental-62-signed-in-2026-11-27.png"><img src="images/testing/rental-62-signed-in-2026-11-27.png" alt="Signed-in account menu and Locker 4 offering Continue rental" width="221"></a> |
 
 The supplied reservation-detail captures before and after signing in are
 identical; one copy is retained below.
 
-![Reservation 62 before and after signing in, showing Pending, Not paid, one day and EUR 1.00](images/testing/rental-62-pending-before-and-after-sign-in-2026-11-27.png)
+<a href="images/testing/rental-62-pending-before-and-after-sign-in-2026-11-27.png"><img src="images/testing/rental-62-pending-before-and-after-sign-in-2026-11-27.png" alt="Reservation 62 before and after signing in, showing Pending, Not paid, one day and EUR 1.00" width="221"></a>
 
 The author also confirmed that pulling down to refresh on the phone preserved
 reservation #62 and the completed-rental history in **My rentals**. The captures
@@ -723,9 +721,9 @@ capture is identical to the one retained above. The author confirmed that these
 views were captured before confirming **Cancel**, and that both **Keep** and
 tapping outside the dialogue closed it without cancelling the reservation.
 
-| Confirmation dialogue                                                                                                        | Reservation still held                                                                                                                                           |
-|------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![Reservation cancellation dialogue offering Keep and Cancel](images/testing/rental-62-cancellation-dialogue-2026-11-27.png) | ![Locker 4 offering Continue rental with Available 0 during the reservation 62 cancellation check](images/testing/rental-62-retained-locker-card-2026-11-27.png) |
+| Confirmation dialogue                                                                                                                                                                                                              | Reservation still held                                                                                                                                                                                                                                                |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-62-cancellation-dialogue-2026-11-27.png"><img src="images/testing/rental-62-cancellation-dialogue-2026-11-27.png" alt="Reservation cancellation dialogue offering Keep and Cancel" width="221"></a> | <a href="images/testing/rental-62-retained-locker-card-2026-11-27.png"><img src="images/testing/rental-62-retained-locker-card-2026-11-27.png" alt="Locker 4 offering Continue rental with Available 0 during the reservation 62 cancellation check" width="221"></a> |
 
 After confirming **Cancel**, reservation #62 showed **Cancelled** and **Not
 paid**, with the message **This reservation has been cancelled. You can choose
@@ -736,16 +734,16 @@ earlier rental #59. The cancelled, unpaid reservation #62 did not appear in **Re
 confirmed; that list contains
 completed rentals.
 
-| Cancelled reservation                                                                                                                               | My rentals after cancellation                                                                                                                                                  |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![Reservation 62 showing Cancelled and Not paid, with payment and cancellation controls removed](images/testing/rental-62-cancelled-2026-11-27.png) | ![My rentals showing no current rentals and retained completed history after cancelling reservation 62](images/testing/rental-62-my-rentals-after-cancellation-2026-11-27.png) |
+| Cancelled reservation                                                                                                                                                                                                                         | My rentals after cancellation                                                                                                                                                                                                                                                                |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="images/testing/rental-62-cancelled-2026-11-27.png"><img src="images/testing/rental-62-cancelled-2026-11-27.png" alt="Reservation 62 showing Cancelled and Not paid, with payment and cancellation controls removed" width="221"></a> | <a href="images/testing/rental-62-my-rentals-after-cancellation-2026-11-27.png"><img src="images/testing/rental-62-my-rentals-after-cancellation-2026-11-27.png" alt="My rentals showing no current rentals and retained completed history after cancelling reservation 62" width="221"></a> |
 
 The final Lockers capture showed the **Available** filter selected with a count
 of **1**, displaying Locker 4 as **Available** at **EUR 1.00 per day**. This
 confirms that displayed availability was restored after cancelling reservation
 #62. Dialogue dismissal, cancellation and restored availability passed.
 
-![Lockers page after cancelling reservation 62, showing Available 1 and Locker 4 available at EUR 1.00 per day](images/testing/locker-4-available-after-cancellation-62-2026-11-27.png)
+<a href="images/testing/locker-4-available-after-cancellation-62-2026-11-27.png"><img src="images/testing/locker-4-available-after-cancellation-62-2026-11-27.png" alt="Lockers page after cancelling reservation 62, showing Available 1 and Locker 4 available at EUR 1.00 per day" width="221"></a>
 
 ## 27 November 2026 — Full backend regression with local PostgreSQL
 
@@ -796,7 +794,7 @@ The same command ID appears in all three observations:
 The [author-supplied Pi output](evidence/rental-65-pi-command-2026-11-27.txt)
 includes the command expiry. The original screenshot is retained unchanged:
 
-![Pi subscriber receiving the MQTT open command for rental 65, with its command ID and expiry](images/hardware/unistow-pi-mqtt-command-rental-65-2026-11-27.png)
+<a href="images/hardware/unistow-pi-mqtt-command-rental-65-2026-11-27.png"><img src="images/hardware/unistow-pi-mqtt-command-rental-65-2026-11-27.png" alt="Pi subscriber receiving the MQTT open command for rental 65, with its command ID and expiry" width="520"></a>
 
 ### Door state and collection
 
